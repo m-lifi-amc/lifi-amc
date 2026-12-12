@@ -1,0 +1,24 @@
+#create python 3.12 virtual environment: (uv - for not breaking when system update broke the venv)
+uv venv --python 3.12 .venv
+
+#activate it:
+source .venv/bin/activate
+
+#if on another partition
+cd /mnt/path to/pythonCode
+source .venv/bin/activate
+
+#istall libraries, MACs and FLOPs computational workload:
+#uv pip install torch torchvision torchaudio
+uv pip install seaborn matplotlib tqdm scipy scikit-learn thop
+#for xpu -> uninstall the stadard torch torchvision
+uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/xpu
+
+
+#install the gpu runtime. sudo: on linux
+sudo dnf install intel-compute-runtime intel-level-zero oneapi-level-zero intel-opencl clinfo -y
+#access the permission
+sudo usermod -a -G render,video $USER
+
+
+#then in vscode -> ctrl+shift+P -> python interpreter -> select venv
